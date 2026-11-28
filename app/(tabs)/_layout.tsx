@@ -49,6 +49,7 @@ const _layout = () => {
         <Tabs
         screenOptions={{
             tabBarShowLabel: false,
+            popToTopOnBlur: true,
             tabBarItemStyle:{
                 justifyContent: 'center',
                 alignItems: 'center',

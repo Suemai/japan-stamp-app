@@ -58,7 +58,6 @@ export default function Index() {
         await sheetRef.current?.present();
     }
     async function handleCloseSheet() {
-        await sheetRef.current?.dismiss();
         setSelectedLocationId(null);
     }
     

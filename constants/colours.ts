@@ -22,6 +22,7 @@ export const colours = {
         background: "#F7F7FB",
     },
 
+
     availability: {
         available: "#5DCAA5",
 

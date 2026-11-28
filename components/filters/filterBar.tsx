@@ -4,8 +4,11 @@ import {FilterChip} from "@/components/filters/filterChip";
 import {SplitFilterChip} from "@/components/filters/splitFilterChip";
 
 export function FilterBar() {
-    // This bit below can go, it's just to make the component work for now,
-    // until we implement the filter state properly
+    {/*   This bit below can go, it's just to make the component work for now,
+          until we implement the filter state properly
+    ToDo
+    - make the multiple filters active at the same time
+    */}
     const [selectedFilter, setSelectedFilter] = useState<
         "obtained" | "unobtained" | "wishlist" | "fee" | "free" | "openNow" | null
     >(null);
