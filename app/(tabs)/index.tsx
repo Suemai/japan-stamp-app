@@ -60,9 +60,9 @@ export default function Index() {
     async function handleCloseSheet() {
         setSelectedLocationId(null);
     }
-    
-    
-  return (
+
+
+    return (
       <View style={{flex: 1}}>
           <MapView
               ref = {mapRef}
@@ -123,8 +123,9 @@ export default function Index() {
           {/*Search bar, Search buttons, filter pins*/}
           <View
               className="absolute top-16 left-4 right-4 z-10">
-              {/*<SearchBar*/}
-              {/*placeholder={"Search for a stamp"}/>*/}
+              <SearchBar
+              placeholder={"Search a location"}
+              />
               <FilterBar/>
               <SearchArea/>
           </View>

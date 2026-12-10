@@ -24,6 +24,14 @@ const _layout = () => {{
                     animationTypeForReplace: 'push',
                     animation:'slide_from_right'
             }} />
+            <Stack.Screen
+                name="help"
+                options={{
+                    title: 'Help',
+                    headerShown: false,
+                    animationTypeForReplace: 'push',
+                    animation:'slide_from_right'
+                }} />
         </Stack>
     );
 }}

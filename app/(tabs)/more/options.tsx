@@ -1,5 +1,5 @@
-import React, {useRef, useState} from "react";
-import {ScrollView, Text, View, StyleSheet, Pressable, Modal, Animated} from "react-native";
+import React, {useRef, useState, version} from "react";
+import {ScrollView, Text, View, StyleSheet, Pressable, Modal, Animated, Alert} from "react-native";
 import {MaterialIcons} from "@expo/vector-icons";
 import {colours} from "@/constants/colours";
 import {router} from "expo-router";
@@ -12,6 +12,8 @@ Notes for Settings
 - Proximity alerts
     -> radius
     -> battery optimisation -> only when app open or background checks
+
+- Alerts will need to be replaced with our own alerts model so it fits with the scheme
 */
 
 const languages = [
@@ -23,10 +25,10 @@ const languages = [
 ]
 
 type RowProps = {
-    icon: keyof typeof MaterialIcons.glyphMap;
-    title: string;
-    value?: string;
-    onPress?: () => void;
+    icon: keyof typeof MaterialIcons.glyphMap,
+    title: string,
+    value?: string,
+    onPress?: () => void,
 };
 
 
@@ -39,15 +41,15 @@ function Section({title, children,}: { title: string; children: React.ReactNode;
     );
 }
 
-function SettingsRow({icon, title, value, onPress,}: RowProps) {
+function SettingsRow({icon, title, value, onPress}: RowProps) {
     return (
         <Pressable
             onPress={onPress}
             style={styles.row}>
             <MaterialIcons name={icon}
-                size={22}
-                color={colours.secondary.dark}
-                style={styles.rowIcon} />
+                           size={22}
+                           color={colours.secondary.dark}
+                           style={styles.rowIcon}/>
 
             <View style={styles.rowContent}>
                 <Text style={styles.rowTitle}>{title}</Text>
@@ -73,9 +75,35 @@ export default function Options() {
     const [language, setLanguage] = useState("English");
     const langSheetRef = useRef<TrueSheet>(null);
 
-    {/* Storage settings */}
+    {/* Storage settings */
+    }
+    const checkForUpdates = () => {
+        Alert.alert("Check for Updates",
+            "You are always using the latest version of the app. No need to check!");
+    }
+
+    const clearCache = () => {
+        Alert.alert("Clear Cache",
+            "Cache cleared successfully!");
+    }
+
+    const clearFilter = () => {
+        Alert.alert("Clear Filter",
+            "Filters cleared successfully!");
+    }
 
     {/* App settings */}
+    const showVersion = (value: string) => {
+        Alert.alert("App Version",
+            "Why are you pressing this? You can see it before pressing it... \n\n" +
+            `but it's version ${value}`);
+    }
+
+    const showAbout = () =>
+        Alert.alert(
+            'About Stamp',
+            `Catalogue, track and enjoy your stamp collection.`
+        );
 
 
     return (
@@ -96,8 +124,8 @@ export default function Options() {
                 onPressOut={() => setPressed(false)}
                 style={[styles.accountCard,
                     pressed && {
-                    backgroundColor: colours.secondary.dark2
-                }]}>
+                        backgroundColor: colours.secondary.dark2
+                    }]}>
                 <View style={styles.avatar}>
                     {/* Replace with the user's uploaded profile image */}
                     <MaterialIcons
@@ -135,31 +163,43 @@ export default function Options() {
                 {/* Change what is needed here, this was brought over from the old app */}
                 <SettingsRow
                     icon={"filter-alt"}
-                    title={"Clear Filter"}/>
-                <View style={styles.divider} />
+                    title={"Clear Filter"}
+                    onPress={clearFilter}
+                />
+                <View style={styles.divider}/>
                 <SettingsRow
                     icon={"image"}
-                    title={"Clear Cache"}/>
+                    title={"Clear Cache"}
+                    onPress={clearCache}
+                />
             </Section>
 
-        <Section title={"App"}>
-            <SettingsRow
-                icon={"update"}
-                title={"Check for updates"}/>
-            <View style={styles.divider} />
-            <SettingsRow
-                icon={"short-text"}
-                title={"Version"}
-                value={"1.0.0"}/>
-            <View style={styles.divider} />
-            <SettingsRow
-                icon={"help-outline"}
-                title={"Help"}/>
-            <View style={styles.divider} />
-            <SettingsRow
-                icon={"info"}
-                title={"About"}/>
-        </Section>
+            <Section title={"App"}>
+                <SettingsRow
+                    icon={"update"}
+                    title={"Check for updates"}
+                    onPress={checkForUpdates}
+                />
+                <View style={styles.divider}/>
+                <SettingsRow
+                    icon={"short-text"}
+                    title={"Version"}
+                    value={"1.0.0"}
+                    onPress={() => showVersion("1.0.0")}
+                />
+                <View style={styles.divider}/>
+                <SettingsRow
+                    icon={"help-outline"}
+                    title={"Help"}
+                    onPress={() => router.push('/(tabs)/more/help')}
+                />
+                <View style={styles.divider}/>
+                <SettingsRow
+                    icon={"info"}
+                    title={"About"}
+                    onPress={showAbout}
+                />
+            </Section>
 
             <LanguageOptions
                 sheetRef={langSheetRef}

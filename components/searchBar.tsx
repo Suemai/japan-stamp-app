@@ -5,10 +5,12 @@ import {FontAwesome6} from "@expo/vector-icons";
 
 interface Props {
     placeholder: string;
-    // onPress?: () => void;
+    value?: string;
+    onChangeText?: (text: string) => void;
+    //onPress?: () => void;
 }
 
-const SearchBar = ({placeholder}:Props) => {
+const SearchBar = ({placeholder, value, onChangeText}:Props) => {
 
     return (
         <View style={{
@@ -21,10 +23,9 @@ const SearchBar = ({placeholder}:Props) => {
         }}>
             <FontAwesome6 name="magnifying-glass" size={20} color="#ab8bff" />
             <TextInput
-                onPress={() => {}}
                 placeholder={placeholder}
-                value=""
-                onChangeText={()=>{}}
+                // value={value}
+                onChangeText={onChangeText}
                 placeholderTextColor={"#a8b5db"}
                 className="flex-1 ml-2 text-light-text">
             </TextInput>
