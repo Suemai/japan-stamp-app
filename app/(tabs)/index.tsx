@@ -37,6 +37,9 @@ export default function Index() {
     );
     const sheetRef = useRef<TrueSheet>(null);
 
+    const barOverlay = 64;
+    const [filterBottom, setFilterBottom] = useState(0);
+
     // const router = useRouter();
 
     const recenterIcon = require("../../assets/images/icons/location-target.png");
@@ -71,7 +74,7 @@ export default function Index() {
               // logoEnabled = {true}
               compassEnabled = {true}
               compassViewPosition = {0}
-              compassViewMargins = {{x: 15, y: 120}}
+              compassViewMargins = {{x: 15, y: filterBottom + 5}}
               localizeLabels = {true}
               attributionEnabled = {true}
               attributionPosition = {{bottom: 10, left: 15}}
@@ -121,12 +124,16 @@ export default function Index() {
           </Pressable>
 
           {/*Search bar, Search buttons, filter pins*/}
-          <View
-              className="absolute top-16 left-4 right-4 z-10">
-              <SearchBar
-              placeholder={"Search a location"}
-              />
-              <FilterBar/>
+          <View className="absolute top-16 left-4 right-4 z-10">
+              <View
+                  onLayout={(e) => {
+                      setFilterBottom(barOverlay + e.nativeEvent.layout.height);
+                  }}>
+                  <SearchBar
+                      placeholder={"Search a location"}
+                  />
+                  <FilterBar/>
+              </View>
               <SearchArea/>
           </View>
 
