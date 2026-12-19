@@ -65,8 +65,8 @@ export function StampMarkers({ locations, onSelectLocation, cameraRef }: Props) 
                 id="stampLocations"
                 shape={shape}
                 cluster
-                clusterRadius={45}
-                clusterMaxZoomLevel={14}
+                clusterRadius={40}
+                clusterMaxZoomLevel={15}
                 onPress={handlePress}>
 
                 <SymbolLayer
@@ -75,7 +75,8 @@ export function StampMarkers({ locations, onSelectLocation, cameraRef }: Props) 
                     style={{
                         iconImage: 'pin',
                         iconColor: PIN_COLOR.cluster,
-                        iconAllowOverlap: true
+                        iconAllowOverlap: true,
+                        iconSize: 0.3,
                 }}
                 />
                 <SymbolLayer
@@ -84,7 +85,8 @@ export function StampMarkers({ locations, onSelectLocation, cameraRef }: Props) 
                     style={{
                         textField: ['case', ['>', ['get', 'point_count'], 99],
                             '99+', ['to-string', ['get', 'point_count']]],
-                        textSize: 12,
+                        textFont: ['Noto Sans Bold'],
+                        textSize: 20,
                         textColor: '#EBE3D0',
                         textAllowOverlap: true,
                     }}
@@ -92,12 +94,17 @@ export function StampMarkers({ locations, onSelectLocation, cameraRef }: Props) 
                 <SymbolLayer
                     id="pins"
                     filter={['!', ['has', 'point_count']]}
+                    /*
+                    minZoomLevel will need to be adjusted when we have more
+                    people using the app or we have more stamps.
+                    For now, the stamp will show for testing purpose.
+                    */
+                    // minZoomLevel={10}
                     style={{
                         iconSize: 0.3,
                         iconImage: 'pin',
                         iconColor: PIN_COLOR.stampColour,
                         iconAllowOverlap: true,
-
                 }}
                 />
             </ShapeSource>
